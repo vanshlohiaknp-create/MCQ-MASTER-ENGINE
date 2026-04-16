@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OB MCQ Competition Quiz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <!-- ===== SPLASH / HOME SCREEN ===== -->
+  <div id="screen-home" class="screen active">
+    <div class="home-container">
+      <div class="home-badge"><i class="fas fa-trophy"></i> COMPETITION MODE</div>
+      <h1 class="home-title">Organizational<br/><span>Behavior</span> MCQ</h1>
+      <p class="home-subtitle">Test your knowledge • 100 Questions • Timed Challenge</p>
+      <div class="home-stats">
+        <div class="stat-box"><i class="fas fa-question-circle"></i><span class="stat-num">100</span><span class="stat-lbl">Questions</span></div>
+        <div class="stat-box"><i class="fas fa-clock"></i><span class="stat-num">90</span><span class="stat-lbl">Min Limit</span></div>
+        <div class="stat-box"><i class="fas fa-star"></i><span class="stat-num">1</span><span class="stat-lbl">Mark Each</span></div>
+      </div>
+      <div class="home-rules">
+        <h3><i class="fas fa-info-circle"></i> Rules</h3>
+        <ul>
+          <li>Each question has 4 options — select the best answer</li>
+          <li>Click an option or type <strong>A / B / C / D</strong> on keyboard</li>
+          <li>No negative marking</li>
+          <li>Results & weakness analysis shown at the end</li>
+        </ul>
+      </div>
+      <button class="btn-start" onclick="startQuiz()">
+        <i class="fas fa-play"></i> START QUIZ
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== QUIZ SCREEN ===== -->
+  <div id="screen-quiz" class="screen">
+    <!-- Top Bar -->
+    <div class="quiz-topbar">
+      <div class="topbar-left">
+        <span class="quiz-label">OB MCQ COMPETITION</span>
+      </div>
+      <div class="topbar-center">
+        <div class="timer-box" id="timer-box">
+          <i class="fas fa-clock"></i>
+          <span id="timer-display">90:00</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span id="score-live"><i class="fas fa-check-circle"></i> <span id="live-correct">0</span> Correct</span>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+      <span class="progress-text" id="progress-text">1 / 100</span>
+    </div>
+
+    <!-- Question Card -->
+    <div class="quiz-body">
+      <div class="question-card" id="question-card">
+        <div class="q-meta">
+          <span class="q-number" id="q-number">Q1</span>
+          <span class="q-topic" id="q-topic">Topic</span>
+        </div>
+        <p class="q-text" id="q-text">Question text goes here...</p>
+        <div class="options-grid" id="options-grid">
+          <!-- Options injected by JS -->
+        </div>
+        <div class="key-hint"><i class="fas fa-keyboard"></i> Press <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> to answer instantly</div>
+      </div>
+
+      <!-- Answer Feedback -->
+      <div class="feedback-box" id="feedback-box" style="display:none;">
+        <div class="feedback-icon" id="feedback-icon"></div>
+        <div class="feedback-msg" id="feedback-msg"></div>
+        <div class="feedback-explain" id="feedback-explain"></div>
+      </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <div class="quiz-footer">
+      <div class="footer-left">
+        <button class="btn-skip" id="btn-skip" onclick="skipQuestion()">
+          <i class="fas fa-forward"></i> Skip
+        </button>
+      </div>
+      <div class="footer-center">
+        <div class="q-dots" id="q-dots"></div>
+      </div>
+      <div class="footer-right">
+        <button class="btn-next" id="btn-next" onclick="nextQuestion()" disabled>
+          Next <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== RESULTS SCREEN ===== -->
+  <div id="screen-results" class="screen">
+    <div class="results-container">
+      <div class="results-header">
+        <div class="trophy-anim" id="trophy-anim"></div>
+        <h2 class="results-title">Quiz Completed!</h2>
+        <p class="results-subtitle" id="results-grade"></p>
+      </div>
+
+      <!-- Score Card -->
+      <div class="score-card">
+        <div class="score-main">
+          <div class="score-circle" id="score-circle">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="54" fill="none" stroke="#1e293b" stroke-width="8"/>
+              <circle cx="60" cy="60" r="54" fill="none" stroke="url(#scoreGrad)" stroke-width="8"
+                stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="339.3"
+                id="score-arc" transform="rotate(-90 60 60)"/>
+              <defs>
+                <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" style="stop-color:#6366f1"/>
+                  <stop offset="100%" style="stop-color:#06b6d4"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="score-text">
+              <span class="score-pct" id="score-pct">0%</span>
+              <span class="score-sub">Score</span>
+            </div>
+          </div>
+          <div class="score-stats">
+            <div class="stat-item correct"><i class="fas fa-check-circle"></i><div><span id="res-correct">0</span><small>Correct</small></div></div>
+            <div class="stat-item wrong"><i class="fas fa-times-circle"></i><div><span id="res-wrong">0</span><small>Wrong</small></div></div>
+            <div class="stat-item skipped"><i class="fas fa-minus-circle"></i><div><span id="res-skipped">0</span><small>Skipped</small></div></div>
+            <div class="stat-item time"><i class="fas fa-clock"></i><div><span id="res-time">0:00</span><small>Time Taken</small></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weakness Analysis -->
+      <div class="analysis-section">
+        <h3><i class="fas fa-chart-bar"></i> Topic-wise Performance</h3>
+        <div class="analysis-grid" id="analysis-grid">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+
+      <!-- Wrong Questions Review -->
+      <div class="review-section">
+        <h3><i class="fas fa-exclamation-triangle"></i> Questions You Got Wrong / Skipped</h3>
+        <div id="review-list">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="result-actions">
+        <button class="btn-retry" onclick="restartQuiz()"><i class="fas fa-redo"></i> Retry Quiz</button>
+        <button class="btn-home" onclick="goHome()"><i class="fas fa-home"></i> Home</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/questions.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>
